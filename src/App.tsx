@@ -36,6 +36,16 @@ function App() {
 
   const [draws, setDraws] = React.useState(0)
 
+  const [toastMessage, setToastMessage] = React.useState('')
+
+
+  const showToast = (message: string) => {
+  setToastMessage(message)
+
+  setTimeout(() => {
+    setToastMessage('')
+  }, 2000)
+}
   const checkWinner = (board: Array<Player | null>) => {
     for (const line of winLines) {
       const [a, b, c] = line
@@ -101,7 +111,7 @@ function App() {
           prev[winner === 'X' ? 'O' : 'X'] + 1,
       }))
 
-      alert(`Player ${winner} wins!`)
+      showToast(`Player ${winner} wins!`)
 
       setTimeout(resetBoard, 900)
 
@@ -112,7 +122,8 @@ function App() {
       setGameResult('draw')
       setDraws((prev) => prev + 1)
 
-      alert(`It's a draw!`)
+      // alert(`It's a draw!`)
+      showToast(`It's a draw!`)
 
       setTimeout(resetBoard, 900)
 
@@ -129,7 +140,10 @@ function App() {
     : `Turn: Player ${turn}`
 
   return (
+    <><h1 className="title">Tic Tac Toe</h1>
     <div className="boardWrap">
+      
+      {toastMessage && ( <div className="toast"> {toastMessage}  </div>)}
       <div className="layout">
         <div className="board">
           {[0, 3, 6].map((start) => (
@@ -175,6 +189,7 @@ function App() {
         </div>
       </div>
     </div>
+    </>
   )
 }
 
